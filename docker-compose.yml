@@ -1,0 +1,7 @@
+services:
+  lekha-voice:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./lekha_voice.db:/app/lekha_voice.db

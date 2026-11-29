@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LekhaVoice | Voice Accountant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">₹</div>
+            <div>
+                <h1>LekhaVoice</h1>
+                <p>Your Business. Your Language. Your Voice.</p>
+            </div>
+        </div>
+        <span class="status">● Your local ledger</span>
+    </header>
+
+    <main class="container">
+        <section class="welcome">
+            <p class="eyebrow">YOUR BUSINESS ASSISTANT</p>
+            <h2>Namaskaram! <span>👋</span></h2>
+            <p>Record transactions or ask about your business.</p>
+        </section>
+
+        <section class="voice-card">
+            <div class="voice-content">
+                <p class="eyebrow">VOICE ACCOUNTANT</p>
+                <h2>Speak naturally</h2>
+                <p>Try: "I sold rice for 500 rupees."</p>
+
+                <button id="micBtn" class="mic-button" aria-label="Start voice input">
+                    🎙
+                </button>
+
+                <p id="voiceStatus">Tap the microphone to speak</p>
+            </div>
+        </section>
+
+        <section class="input-card">
+            <label for="commandInput">Or type your transaction or question</label>
+
+            <div class="input-row">
+                <input
+                    id="commandInput"
+                    type="text"
+                    placeholder="e.g. I spent 200 rupees on transport">
+
+                <button id="sendBtn">Send</button>
+            </div>
+
+            <p id="response" class="response"></p>
+        </section>
+
+        <section class="dashboard">
+            <div class="section-heading">
+                <h2>Business overview</h2>
+                <button id="refreshBtn" class="refresh">↻ Refresh</button>
+            </div>
+
+            <div class="stats">
+                <article class="stat-card">
+                    <p>Total sales</p>
+                    <h3 id="sales">₹0</h3>
+                </article>
+
+                <article class="stat-card">
+                    <p>Total expenses</p>
+                    <h3 id="expenses">₹0</h3>
+                </article>
+
+                <article class="stat-card">
+                    <p>Estimated profit</p>
+                    <h3 id="profit">₹0</h3>
+                </article>
+
+                <article class="stat-card">
+                    <p>Credit outstanding</p>
+                    <h3 id="credit">₹0</h3>
+                </article>
+            </div>
+        </section>
+
+        <section class="transactions-card">
+            <div class="section-heading">
+                <h2>Recent transactions</h2>
+            </div>
+
+            <div id="transactionList">
+                <p class="empty">Your transactions will appear here.</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>Made for small businesses in India ❤️</p>
+            <p>LekhaVoice • Simple accounts, spoken naturally.</p>
+        </footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
